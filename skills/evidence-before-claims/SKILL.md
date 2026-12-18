@@ -29,7 +29,7 @@ Before stating any status:
 | Types are correct | Type-checker output clean | Tests passing (they may not cover it) |
 | Bug fixed | The original reproduction no longer fails, plus a regression test that failed before the fix | The code "looks right" |
 | Faster | Before and after measurements, same conditions, several runs (see `performance-profiling`) | Reasoning about complexity |
-| UI change works | You opened the page or screen and exercised the flow (browser tool, simulator, screenshot) | Tests and type-check passing; the component compiling |
+| UI change works | You opened the page or screen and exercised the flow (browser tool, simulator, screenshot; see `interface-craft`) | Tests and type-check passing; the component compiling |
 | Error path works | You triggered the failure and saw the intended behavior | The happy path working |
 | Migration is safe | It ran up, and down if reversible, against a copy with realistic data (see `safe-migrations`) | It ran on an empty local database |
 | Feature complete | Each requirement checked off against the original request | The happy path working |

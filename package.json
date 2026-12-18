@@ -1,7 +1,7 @@
 {
   "name": "senior-skills",
   "version": "1.3.0",
-  "description": "Stop prompting your AI like an intern. 18 Agent Skills that give Claude Code, Codex, Cursor, Gemini CLI and Copilot a staff engineer's judgment.",
+  "description": "Stop prompting your AI like an intern. 20 Agent Skills that give Claude Code, Codex, Cursor, Gemini CLI and Copilot a staff engineer's judgment.",
   "bin": {
     "senior-skills": "bin/senior-skills.mjs"
   },
