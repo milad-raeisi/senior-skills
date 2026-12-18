@@ -1,10 +1,10 @@
 ---
 name: senior-engineer
-description: The operating system for staff-level software engineering. Use at the start of any non-trivial coding task (building a feature, fixing a bug, refactoring, reviewing, investigating CI or performance, working in an unfamiliar codebase) and whenever the user wants the agent to think like a senior engineer, own a task end to end, or use judgment instead of following instructions literally. Sets the working principles (understand before changing, smallest complete change, evidence before claims, finish the job, ask before anything irreversible) and routes to the specialised senior-skills such as state-machine-hunter, prior-art-scout, bug-triage, finish-the-job, ci-auditor, systematic-debugging and test-driven-development.
+description: The operating system for staff-level software engineering. Use at the start of any non-trivial coding task (building a feature, fixing a bug, refactoring, reviewing, investigating CI or performance, working in an unfamiliar codebase) and whenever the user wants the agent to think like a senior engineer, own a task end to end, or use judgment instead of following instructions literally. Sets the working principles (understand before changing, smallest complete change, evidence before claims, finish the job, ask before anything irreversible) and routes to the specialised senior-skills such as state-machine-hunter, prior-art-scout, bug-triage, finish-the-job, ci-auditor, systematic-debugging, test-driven-development, safe-migrations, performance-profiling and fail-loudly.
 license: MIT
 metadata:
   category: flagship
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # Senior Engineer
@@ -55,7 +55,10 @@ Every non-trivial task runs through the same five stages. Small tasks move throu
 | A long or multi-step task; about to say "want me to continue?" | `finish-the-job` |
 | CI is slow or expensive | `ci-auditor` |
 | Any bug, failing test, crash, or flaky test | `systematic-debugging` |
+| Something is slow, heavy, or expensive; about to "optimize" | `performance-profiling` |
 | Implementing behavior that can be tested | `test-driven-development` |
+| Writing a `catch`, fallback, default value, or retry | `fail-loudly` |
+| Changing a schema, stored data, or an API other code depends on | `safe-migrations` |
 | About to say done, fixed, passing, or faster | `evidence-before-claims` |
 | A fuzzy or multi-file feature request | `plan-before-code` |
 | Reviewing a diff or PR, or receiving review feedback | `staff-review` |
@@ -71,6 +74,8 @@ Every non-trivial task runs through the same five stages. Small tasks move throu
 - **Two approaches seem equal?** Pick the one that is easier to delete or reverse.
 - **The fix is bigger than the bug?** Re-check the root cause. Large fixes for small symptoms usually mean the diagnosis is wrong.
 - **You're about to add a flag, option, or abstraction "for flexibility"?** Name the second caller that needs it. No second caller, no abstraction.
+- **A test went red and editing the test would be quickest?** Decide whether the code or the expectation is wrong before touching either. See `test-driven-development`.
+- **What you remember about a library disagrees with what's installed?** The lockfile and the current docs win. Memory of an API is a hypothesis.
 - **You found an unrelated problem?** Note it for the recap or triage it; don't silently expand scope.
 - **You're stuck after three attempts?** Stop patching. Your model of the system is wrong somewhere; go back to evidence (see `systematic-debugging`).
 
@@ -81,6 +86,9 @@ Every non-trivial task runs through the same five stages. Small tasks move throu
 | Starts editing before reading the callers | Traces the call graph, then edits |
 | "Should work now" | "The failing test passes and the full suite is green (212/212)" |
 | Adds try/catch around the symptom | Finds why the error happens and fixes that |
+| Returns an empty list when the API call fails | Lets the failure surface, or handles it on purpose and says how |
+| Optimizes the code that looks slow | Profiles, fixes the measured bottleneck, shows before and after |
+| Renames the column in one migration | Expands, migrates, then contracts, so the running code never breaks |
 | Writes a retry library from scratch | Reads how three mature libraries handle jitter and idempotency first |
 | Fixes every theoretical edge case | Fixes what's likely or severe; files the rest |
 | Rewrites the module while fixing a bug | Fixes the bug; proposes the rewrite separately |

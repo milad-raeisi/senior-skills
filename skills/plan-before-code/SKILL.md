@@ -4,7 +4,7 @@ description: Turn a fuzzy or multi-part request into a precise, verifiable plan 
 license: MIT
 metadata:
   category: craft
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # Plan Before Code
@@ -19,6 +19,7 @@ Skip the formal plan for small, obvious changes (one file, clear request, easy t
 - Read the code the change will touch: entry points, data models, similar existing features. The best plan usually follows a pattern the codebase already uses.
 - Note constraints: compatibility promises, performance budgets, migrations, feature flags, deploy process, and conventions in `AGENTS.md`, `CLAUDE.md`, or ADRs.
 - For unfamiliar territory, scout prior art first (see `prior-art-scout`).
+- If the change touches a schema, stored data, or a contract other code depends on (an API field, an event payload), the order of the steps is decided by what must stay compatible during the rollout (see `safe-migrations`).
 
 ## Phase 2: Ask only what matters
 
@@ -68,6 +69,8 @@ Break the work into steps that are each **small, independently verifiable, and l
 ### Risks
 - ... and how each is mitigated or detected.
 ```
+
+If your harness has a plan mode, present the plan there, so the user approves it before any file changes. Otherwise show it in the conversation; don't create a planning document in the repo unless the project keeps them.
 
 Order the steps so the **riskiest unknown is tackled first**, while it's still cheap to change course. Prefer vertical slices that deliver a thin end-to-end path early over finishing one layer at a time.
 

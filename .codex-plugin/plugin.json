@@ -1,6 +1,6 @@
 {
   "name": "senior-skills",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Staff-engineer judgment for coding agents: state machines, prior art, bug triage, finishing the job, CI audits, debugging, TDD, review, and security.",
   "author": {
     "name": "Milad Raeisi",
@@ -21,7 +21,7 @@
   "interface": {
     "displayName": "Senior Skills",
     "shortDescription": "Staff-engineer judgment for coding agents",
-    "longDescription": "Fifteen skills that change how a coding agent works: hunt implicit state machines, research prior art before building, triage bugs by likelihood and severity, finish the whole job, audit CI with data, and debug, test, review, and secure code like a staff engineer.",
+    "longDescription": "Eighteen skills that change how a coding agent works: hunt implicit state machines, research prior art before building, triage bugs by likelihood and severity, finish the whole job, audit CI with data, and debug, test, review, and secure code like a staff engineer.",
     "developerName": "Milad Raeisi",
     "category": "Developer Tools",
     "capabilities": [

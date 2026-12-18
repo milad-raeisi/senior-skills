@@ -2,6 +2,33 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.3.0] - 2026-12-18
+
+A full audit of every skill against the current [Agent Skills specification](https://agentskills.io/specification) and agent documentation. No skill was renamed or removed, and no frontmatter field changed meaning, so existing installs update in place.
+
+### Added
+
+- `fail-loudly`: error-handling judgment. Sorts each failure into bug, expected, transient, or designed fallback, and replaces fallbacks that hide bugs (`catch { return [] }`, placeholder data, defaults for missing settings).
+- `performance-profiling`: measure-first optimization. A target, a repeatable measurement, a profile, one change at a time, and before and after numbers.
+- `safe-migrations`: schema, data, and contract changes sequenced as expand, migrate, contract, with a rollback plan and approval before anything destructive. Ships `references/database-locks.md` (PostgreSQL, MySQL, SQLite, and a batched backfill pattern).
+- `compatibility` frontmatter on `ci-auditor` and `prior-art-scout`, which need `gh` and network access.
+- `test-driven-development`: what to do when an existing test goes red (fix the code, update the expectation openly, or rewrite the test; never skip, delete, or loosen it to get to green).
+- `agent-ready-repo`: a table for where each instruction belongs (root guide, nested or path-scoped rule, project skill, hook or CI check), and hooks as enforcement.
+- `security-audit`: CI and supply-chain checks (untrusted pull-request code with secrets, expression injection in workflow scripts, unpinned actions, broad tokens) and tool results and MCP output as untrusted input.
+- `evidence-before-claims`: evidence rows for UI changes, error paths, and migrations.
+- Validator checks: only fields the specification defines, `compatibility` length, body size against the recommended 5,000 tokens, links inside `references/`, links that leave the skill folder, bundled files that no skill mentions, "see `skill`" cross-references to skills that don't exist, and "N skills" counts in the README, manifests, and artwork.
+- Unit tests for the validator.
+
+### Changed
+
+- `agent-ready-repo` no longer says Claude Code ignores `AGENTS.md`: it reads it when the project has no `CLAUDE.md`. The template shows the `@AGENTS.md` import for projects that keep both.
+- `systematic-debugging` hands "it's slow" to `performance-profiling`; `staff-review`, `plan-before-code`, and `senior-engineer` route to the three new skills.
+- `parallel-agents`: briefs must answer the questions a subagent can't ask; match the model to the work; don't redo delegated work or invent a result for an agent that hasn't reported.
+- `prior-art-scout`: works without `gh`; read the docs for the library version you will install, not the one you remember.
+- `plan-before-code`: use the harness's plan mode when there is one, instead of writing planning documents into the repo.
+- `deep-modules`: the agent-experience section no longer repeats `agent-ready-repo`.
+- `ci-auditor`: names the script by its path relative to the skill, as the specification recommends.
+
 ## [1.2.0] - 2026-11-18
 
 ### Added

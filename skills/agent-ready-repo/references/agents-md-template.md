@@ -49,8 +49,14 @@ Before finishing any change, run: `[pnpm lint && pnpm typecheck && pnpm test]`
 
 ## Pointing CLAUDE.md at it
 
-To keep one source of truth, `CLAUDE.md` can contain a single import line:
+Claude Code reads `AGENTS.md` by itself when the project has no `CLAUDE.md`. If you need a `CLAUDE.md` (for Claude-only notes, or for older versions), keep one source of truth by starting it with an import line:
 
 ```markdown
 @AGENTS.md
+
+## Claude Code only
+
+- [Anything that applies to Claude Code and no other agent.]
 ```
+
+Imported files still load in full, so the import keeps the content in one place but does not make it cheaper. The size budget applies to the two files together.

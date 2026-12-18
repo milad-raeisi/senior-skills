@@ -28,10 +28,11 @@ Run the validator and tests before finishing any change.
 
 ## Conventions for skills
 
-- Frontmatter has `name`, `description`, `license: MIT`, and `metadata` with `category` (`flagship`, `senior-five`, or `craft`) and `version`.
+- Frontmatter has `name`, `description`, `license: MIT`, and `metadata` with `category` (`flagship`, `senior-five`, or `craft`) and `version`. `compatibility` is optional, for real environment requirements only. No other fields: anything outside the Agent Skills specification breaks uploads to other agents.
 - The description says what the skill does **and** when to use it, with concrete trigger phrases. Keep it under 1024 characters, write it as a single line, and avoid `<`, `>`, and `: ` (they break strict YAML parsers).
 - Explain *why* in the body instead of shouting rules. Keep `SKILL.md` under 500 lines; move depth into `references/`.
-- Every new skill is added to the routing table in `skills/senior-engineer/SKILL.md` and to `README.md`.
+- Every new skill is added to the routing table in `skills/senior-engineer/SKILL.md` and to `README.md`, and the skill count is updated wherever the docs and artwork state it.
+- Refer to another skill as ``see `skill-name` `` instead of repeating its content.
 - Write original text. Credit inspirations in `README.md`; never copy content from other repositories without a compatible license and attribution.
 
 ## Never

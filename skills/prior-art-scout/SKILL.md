@@ -2,9 +2,10 @@
 name: prior-art-scout
 description: Research how open-source projects already solved a problem before building an unfamiliar feature from scratch. Use when the task involves something not yet implemented in this codebase or with well-known pitfalls, such as rate limiting, retries and backoff, auth and OAuth flows, sessions, resumable uploads, search, caching, job queues, sync engines, CRDTs and collaborative editing, diffing, parsers, date and time handling, money, permissions, or feature flags. Also use when the user says "how do others do this", "find examples on GitHub", "don't reinvent the wheel", or "compare approaches". Searches GitHub with gh, compares 3 to 5 real implementations, checks licenses, then recommends and builds the best fit.
 license: MIT
+compatibility: Works best with the gh CLI authenticated against GitHub and network access. Without gh, use web search and the code host's own search.
 metadata:
   category: senior-five
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # Prior-Art Scout
@@ -30,7 +31,7 @@ Write down, in a few bullets, what "good" means here:
 
 ## Step 2: Search
 
-Use the `gh` CLI. Code search needs `gh auth login`.
+Use the `gh` CLI. Code search needs `gh auth login`. Without `gh`, do the same searches with web search and the code host's own search page; the method doesn't change.
 
 ```bash
 # Mature projects in the problem space
@@ -80,6 +81,8 @@ Look for agreement. When three independent projects converge on the same design,
 | **Adopt a dependency** | The problem is hard, security-sensitive, or standards-heavy (crypto, auth, date/time, CSV, Unicode, HTTP caching), and a healthy library fits. |
 | **Adapt the pattern** | The core idea is small (a few dozen to a couple of hundred lines) and a library would be heavier than the code it saves. Write your own implementation informed by what you read. |
 | **Build fresh** | Nothing fits your constraints. You still bring the failure-mode list and test cases from your reading. |
+
+When you adopt a library, read the documentation and changelog for the version you will actually install, not the one you remember. APIs move between major versions, and a confidently remembered call signature from two versions ago is one of the most common ways an agent writes code that looks right and doesn't run.
 
 ## Step 5: License hygiene
 
