@@ -11,7 +11,7 @@
     {
       "name": "senior-skills",
       "source": "./",
-      "description": "Staff-engineer judgment for coding agents: 18 skills including state-machine-hunter, prior-art-scout, bug-triage, finish-the-job, ci-auditor, systematic debugging, TDD, code review, and security review.",
+      "description": "Staff-engineer judgment for coding agents: 20 skills including state-machine-hunter, prior-art-scout, bug-triage, finish-the-job, ci-auditor, systematic debugging, TDD, code review, and security review.",
       "version": "1.3.0",
       "author": {
         "name": "Milad Raeisi"

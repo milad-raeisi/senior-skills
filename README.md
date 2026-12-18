@@ -6,12 +6,12 @@
 
 ### Your AI codes like a junior because you prompt it like one.
 
-**18 [Agent Skills](https://agentskills.io) that give Claude Code, Codex, Cursor, Gemini CLI, and Copilot the judgment of a staff engineer:**<br>
+**20 [Agent Skills](https://agentskills.io) that give Claude Code, Codex, Cursor, Gemini CLI, and Copilot the judgment of a staff engineer:**<br>
 **what to build, what to skip, when to keep going, and how to prove it works.**
 
 <p>
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-6366F1?style=flat-square"></a>
-  <a href="#-all-18-skills"><img alt="18 skills" src="https://img.shields.io/badge/skills-18-22D3EE?style=flat-square"></a>
+  <a href="#-all-20-skills"><img alt="20 skills" src="https://img.shields.io/badge/skills-20-22D3EE?style=flat-square"></a>
   <a href="https://agentskills.io"><img alt="Agent Skills open standard" src="https://img.shields.io/badge/Agent%20Skills-open%20standard-34D399?style=flat-square"></a>
   <a href="https://www.npmjs.com/package/senior-skills"><img alt="npm" src="https://img.shields.io/npm/v/senior-skills?style=flat-square&color=CB3837&label=npx%20senior-skills"></a>
   <a href="#-quick-start"><img alt="Claude Code plugin" src="https://img.shields.io/badge/Claude%20Code-plugin-D97757?style=flat-square"></a>
@@ -20,7 +20,7 @@
   <a href="CONTRIBUTING.md"><img alt="PRs welcome" src="https://img.shields.io/badge/PRs-welcome-EC4899?style=flat-square"></a>
 </p>
 
-[**Quick start**](#-quick-start) · [**The Senior Five**](#-the-senior-five) · [**All skills**](#-all-18-skills) · [**How it works**](#-how-it-works) · [**FAQ**](#-faq)
+[**Quick start**](#-quick-start) · [**The Senior Five**](#-the-senior-five) · [**All skills**](#-all-20-skills) · [**How it works**](#-how-it-works) · [**FAQ**](#-faq)
 
 </div>
 
@@ -48,6 +48,7 @@ The model isn't the bottleneck. **The instructions are.** senior-skills replaces
 | "Make search faster" | Adds a cache to the code that looks slow | Sets a target, profiles, removes the N+1 the profile found, and shows **before and after numbers** |
 | "Rename this column" | One migration, one deploy, one outage | **Expand, migrate, contract**: every step works with the code still running, and the drop waits for your approval |
 | "Handle the error" | `catch { return [] }` | Decides whether it's a bug, an expected case, or transient, and keeps the failure visible to whoever can act on it |
+| "Make it look better" | Purple gradient, three centered cards, emoji icons | Reads your design tokens, picks one direction, designs the empty and error states, and **looks at the rendered screen** |
 | "Is it fixed?" | "Should work now!" | "The reproduction passes and the full suite is green. Not verified on Windows." |
 
 ## ⚡ Quick start
@@ -63,7 +64,7 @@ The model isn't the bottleneck. **The instructions are.** senior-skills replaces
 > npx senior-skills
 > ```
 >
-> It finds the coding agents on your machine (Claude Code, Codex, Cursor, Gemini CLI, Copilot, OpenCode, Windsurf) and gives each one all 18 skills. Then restart your agent.
+> It finds the coding agents on your machine (Claude Code, Codex, Cursor, Gemini CLI, Copilot, OpenCode, Windsurf) and gives each one all 20 skills. Then restart your agent.
 
 > [!IMPORTANT]
 > **Update** whenever you like. New skills and improvements arrive with one command:
@@ -98,10 +99,10 @@ npx senior-skills
 The first time, npm may ask `Ok to proceed? (y)`. Press <kbd>Enter</kbd>. You'll see one line for each agent it found:
 
 ```text
-senior-skills 1.3.0: installing 18 skill(s)
+senior-skills 1.3.0: installing 20 skill(s)
 
-  ✓ Claude Code     ~/.claude/skills  (18 added)
-  ✓ Cursor          ~/.cursor/skills  (18 added)
+  ✓ Claude Code     ~/.claude/skills  (20 added)
+  ✓ Cursor          ~/.cursor/skills  (20 added)
 ```
 
 **4. Restart your agent.** Close and reopen Claude Code, Cursor, or whichever agent you use, so it loads the new skills.
@@ -134,7 +135,7 @@ senior-skills 1.3.0: installing 18 skill(s)
 
 <br>
 
-- It only writes the 18 senior-skills folders into your agents' skills folders, such as `~/.claude/skills`. Your other skills are never modified.
+- It only writes the 20 senior-skills folders into your agents' skills folders, such as `~/.claude/skills`. Your other skills are never modified.
 - `install` never overwrites: if a skill is already there, it is kept.
 - `update` replaces only copies that came from senior-skills. If you edited one yourself, your version is saved to `~/.senior-skills/backups/<time>/` first.
 - A different skill that happens to have the same name is left alone unless you add `--force`.
@@ -277,7 +278,7 @@ The skill then maps the dominant part to causes and candidate fixes, each with a
 
 ---
 
-## 📚 All 18 skills
+## 📚 All 20 skills
 
 | | Skill | Reach for it when |
 |:-:|---|---|
@@ -294,11 +295,13 @@ The skill then maps the dominant part to causes and candidate fixes, each with a
 | ✅ | [`evidence-before-claims`](skills/evidence-before-claims/SKILL.md) | About to say done, fixed, passing, or faster: fresh proof for every claim |
 | 🗺️ | [`plan-before-code`](skills/plan-before-code/SKILL.md) | Fuzzy or multi-file requests: ask only what matters, design it twice, verifiable steps |
 | 👀 | [`staff-review`](skills/staff-review/SKILL.md) | Giving or receiving review: verified findings with failure scenarios, ranked by severity |
+| 📦 | [`reviewable-changes`](skills/reviewable-changes/SKILL.md) | About to commit or open a PR: one purpose per change, mechanical parts separated, and **ask before pushing** |
 | 🧱 | [`deep-modules`](skills/deep-modules/SKILL.md) | Designing or untangling code: small interfaces, information hiding, real seams |
 | 🛡️ | [`security-audit`](skills/security-audit/SKILL.md) | Input, auth, secrets, money, LLM tool calls: source-to-sink tracing, exploitable findings only |
 | 🚨 | [`fail-loudly`](skills/fail-loudly/SKILL.md) | Writing a `catch`, fallback, default, or retry: handle what you can, surface the rest, no fallbacks that hide bugs |
 | 📈 | [`performance-profiling`](skills/performance-profiling/SKILL.md) | Something is slow or expensive: a target, a repeatable measurement, a profile, before and after numbers |
 | 🚚 | [`safe-migrations`](skills/safe-migrations/SKILL.md) | Changing a schema, stored data, or a shared API: expand, migrate, contract; lock-aware; rollback planned |
+| 🎨 | [`interface-craft`](skills/interface-craft/SKILL.md) | Building or restyling UI: no generated look, one visual direction, every state designed, checked on the rendered screen |
 | 🤝 | [`parallel-agents`](skills/parallel-agents/SKILL.md) | Work that splits into independent parts: self-contained briefs, no collisions, verify instead of trust |
 | 🤖 | [`agent-ready-repo`](skills/agent-ready-repo/SKILL.md) | Agents keep repeating mistakes in a repo: one-command feedback loops, a lean AGENTS.md, guardrails |
 
@@ -306,7 +309,7 @@ The skill then maps the dominant part to causes and candidate fixes, each with a
 
 ## 🧩 How it works
 
-Skills use **progressive disclosure**. At startup your agent sees only each skill's name and description (about 2,600 tokens for all 18). When a task matches, it loads that one skill's instructions. Reference files and scripts load or run only when the skill calls for them. Every skill body is under 2,300 tokens, well inside the 5,000 the specification recommends, so eighteen skills cost you almost nothing until they're useful.
+Skills use **progressive disclosure**. At startup your agent sees only each skill's name and description (about 3,000 tokens for all 20). When a task matches, it loads that one skill's instructions. Reference files and scripts load or run only when the skill calls for them. Every skill body is under 2,400 tokens, well inside the 5,000 the specification recommends, so twenty skills cost you almost nothing until they're useful.
 
 ```mermaid
 flowchart LR
@@ -346,7 +349,8 @@ senior-skills/
 │   ├── finish-the-job/
 │   ├── ci-auditor/                 # + scripts/ci_audit.py
 │   ├── safe-migrations/            # + references/database-locks.md
-│   └── ...                         # 12 core craft skills
+│   ├── interface-craft/            # + references/visual-review.md
+│   └── ...                         # 14 core craft skills
 ├── bin/senior-skills.mjs           # the `npx senior-skills` installer (no dependencies)
 ├── prompts/the-senior-five.md      # copy-paste versions for any chat
 ├── scripts/install.sh              # the same installer in bash, for clones and curl
@@ -370,9 +374,9 @@ Every change is checked in CI: frontmatter against the [Agent Skills specificati
 </details>
 
 <details>
-<summary><b>Will 18 skills bloat my context?</b></summary>
+<summary><b>Will 20 skills bloat my context?</b></summary>
 
-<br>No. Only names and descriptions are always loaded (about 2,600 tokens in total). A skill's body loads only when the task matches it, and scripts run without being read into context at all.
+<br>No. Only names and descriptions are always loaded (about 3,000 tokens in total). A skill's body loads only when the task matches it, and scripts run without being read into context at all.
 </details>
 
 <details>

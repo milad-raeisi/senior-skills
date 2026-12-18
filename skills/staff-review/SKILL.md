@@ -58,6 +58,7 @@ Read your own diff top to bottom as if a stranger wrote it:
 - Did you update the docs, types, callers, and tests affected by the change?
 - Are errors handled and surfaced honestly?
 - Would the next person, or agent, understand *why* from the code and commit message?
+- Is the change shaped for its reviewer: one purpose, mechanical parts separated, a description that says where to look? See `reviewable-changes`.
 
 ## Receiving review feedback
 

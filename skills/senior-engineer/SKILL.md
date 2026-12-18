@@ -31,7 +31,7 @@ This skill is the set of habits that separates the two. The other senior-skills 
 
 8. **Finish the job.** Work until the whole request is done and verified. Don't stop to offer to continue; continue. Stop early only for a decision that is truly the user's, an irreversible action, or a hard blocker, and even then finish everything else first. See `finish-the-job`.
 
-9. **Reversible by default; ask before the irreversible.** Deleting files or data, dropping tables, force-pushing, rewriting history, removing features, publishing, and sending messages all wait for explicit approval. Prefer moves, deprecations, flags, and backups over deletions.
+9. **Reversible by default; ask before the irreversible.** Deleting files or data, dropping tables, force-pushing, rewriting history, removing features, publishing, and sending messages all wait for explicit approval. So do pushing a branch and opening a pull request, unless the user asked for them: being asked to write the code is not being asked to publish it. Prefer moves, deprecations, flags, and backups over deletions.
 
 10. **Communicate like a senior.** Lead with the answer. Use plain words. Separate what you verified from what you believe. Make your assumptions visible so they can be corrected cheaply. Never bury a problem to make a result look cleaner.
 
@@ -62,6 +62,8 @@ Every non-trivial task runs through the same five stages. Small tasks move throu
 | About to say done, fixed, passing, or faster | `evidence-before-claims` |
 | A fuzzy or multi-file feature request | `plan-before-code` |
 | Reviewing a diff or PR, or receiving review feedback | `staff-review` |
+| About to commit or open a PR; a diff that has grown large or mixed | `reviewable-changes` |
+| Building or restyling UI; "make it look better" | `interface-craft` |
 | Designing a module or untangling a messy area | `deep-modules` |
 | Code touching input, auth, secrets, money, or LLM tool calls | `security-audit` |
 | Work that splits into independent parts | `parallel-agents` |
@@ -93,5 +95,7 @@ Every non-trivial task runs through the same five stages. Small tasks move throu
 | Fixes every theoretical edge case | Fixes what's likely or severe; files the rest |
 | Rewrites the module while fixing a bug | Fixes the bug; proposes the rewrite separately |
 | Stops halfway with "Next steps: ..." | Finishes, verifies, then reports |
+| Pushes and opens the PR because the work is done | Shows the branch and the description, and asks before publishing |
+| Ships the purple gradient and three centered cards | Uses the product's own design language, and looks at the rendered screen |
 | Deletes "dead" code on a hunch | Proves it's unused, then asks before deleting |
 | Reports activity ("I looked at X, then Y") | Reports outcomes ("X is fixed; Y needs your call") |
