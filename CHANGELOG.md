@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.3.1] - 2026-12-18
+
+### Fixed
+
+- `safe-migrations`: the PostgreSQL recipes for foreign keys, check constraints, `NOT NULL`, and unique constraints now say that each phase must be committed separately. Run in one transaction, as most migration tools do by default for a single file, the lock taken to add the constraint is held through the whole validation scan and blocks the table. The skill's principles and red-flag table say the same.
+
 ## [1.3.0] - 2026-12-18
 
 A full audit of every skill against the current [Agent Skills specification](https://agentskills.io/specification) and agent documentation. No skill was renamed or removed, and no frontmatter field changed meaning, so existing installs update in place.

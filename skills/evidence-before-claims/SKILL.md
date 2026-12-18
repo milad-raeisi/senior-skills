@@ -4,7 +4,7 @@ description: Verification gate before any claim of success. Use right before say
 license: MIT
 metadata:
   category: craft
-  version: "1.3.0"
+  version: "1.3.1"
 ---
 
 # Evidence Before Claims

@@ -4,7 +4,7 @@ description: Change database schemas, stored data, and other shared contracts (A
 license: MIT
 metadata:
   category: craft
-  version: "1.3.0"
+  version: "1.3.1"
 ---
 
 # Safe Migrations
@@ -56,7 +56,7 @@ Schema changes take locks, and a lock on a busy table is an outage. The specific
 
 - **Set a lock timeout** so a migration that can't get its lock fails fast, instead of queueing behind a long transaction and blocking every query that arrives after it.
 - **Build indexes without blocking writes** (the concurrent or online option), and know what state a failed build leaves behind.
-- **Add constraints in two phases** where the database allows it: add without checking existing rows, then validate separately.
+- **Add constraints in two phases** where the database allows it: add without checking existing rows, commit, then validate in a separate transaction. In one transaction the first step's lock is held through the whole validation, and the two phases gain nothing.
 - **Backfill in batches**, outside the schema-change transaction: small ranges, a commit per batch, a pause between them, safe to rerun, safe to stop and resume.
 - **One concern per migration.** A schema change and a data backfill in the same transaction holds the schema lock for as long as the backfill takes.
 
@@ -118,6 +118,7 @@ Everything up to the contract step is reversible, so do all of it and ask once a
 | An index created without the concurrent or online option | Writes blocked for the length of the build |
 | `UPDATE` with no `WHERE` batching on a large table | One huge transaction: locks, bloat, replication lag |
 | A backfill inside the schema migration's transaction | Schema lock held for the whole backfill |
+| A constraint added `NOT VALID` and validated in the same migration file | One transaction: the blocking lock from the first statement lasts through the validation scan |
 | A down migration that drops data, described as safe | Rolling back destroys what was written since |
 | An edit to a migration that has already been merged | Environments that ran the old version now disagree with the file |
 | A new enum value written before every reader can handle it | Old readers crash or drop the record |

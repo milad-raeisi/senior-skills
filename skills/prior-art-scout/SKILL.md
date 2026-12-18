@@ -5,7 +5,7 @@ license: MIT
 compatibility: Works best with the gh CLI authenticated against GitHub and network access. Without gh, use web search and the code host's own search.
 metadata:
   category: senior-five
-  version: "1.3.0"
+  version: "1.3.1"
 ---
 
 # Prior-Art Scout

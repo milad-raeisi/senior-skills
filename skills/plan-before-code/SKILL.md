@@ -4,7 +4,7 @@ description: Turn a fuzzy or multi-part request into a precise, verifiable plan 
 license: MIT
 metadata:
   category: craft
-  version: "1.3.0"
+  version: "1.3.1"
 ---
 
 # Plan Before Code

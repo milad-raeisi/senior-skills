@@ -4,7 +4,7 @@ description: Root-cause-first debugging. Use for any bug, failing or flaky test,
 license: MIT
 metadata:
   category: craft
-  version: "1.3.0"
+  version: "1.3.1"
 ---
 
 # Systematic Debugging

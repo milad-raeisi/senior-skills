@@ -28,7 +28,7 @@ license: MIT
 compatibility: Requires the gh CLI and network access.   # optional; only for real environment requirements
 metadata:
   category: craft              # flagship, senior-five, or craft
-  version: "1.3.0"             # equals the plugin version
+  version: "1.3.1"             # equals the plugin version
 ---
 ```
 

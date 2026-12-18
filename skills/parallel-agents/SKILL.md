@@ -4,7 +4,7 @@ description: Delegate work to subagents effectively and safely. Use when a task 
 license: MIT
 metadata:
   category: craft
-  version: "1.3.0"
+  version: "1.3.1"
 ---
 
 # Parallel Agents

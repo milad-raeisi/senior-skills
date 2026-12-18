@@ -4,7 +4,7 @@ description: Shape work into commits and pull requests a reviewer can verify qui
 license: MIT
 metadata:
   category: craft
-  version: "1.3.0"
+  version: "1.3.1"
 ---
 
 # Reviewable Changes

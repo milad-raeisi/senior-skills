@@ -4,7 +4,7 @@ description: Make a codebase easy and safe for AI coding agents (agent experienc
 license: MIT
 metadata:
   category: craft
-  version: "1.3.0"
+  version: "1.3.1"
 ---
 
 # Agent-Ready Repo

@@ -4,7 +4,7 @@ description: Error-handling judgment for code that tells the truth when somethin
 license: MIT
 metadata:
   category: craft
-  version: "1.3.0"
+  version: "1.3.1"
 ---
 
 # Fail Loudly

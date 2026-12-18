@@ -5,7 +5,7 @@ license: MIT
 compatibility: Requires the gh CLI authenticated against GitHub, Python 3.9 or newer, and network access to the GitHub API. The bundled script covers GitHub Actions only.
 metadata:
   category: senior-five
-  version: "1.3.0"
+  version: "1.3.1"
 ---
 
 # CI Auditor

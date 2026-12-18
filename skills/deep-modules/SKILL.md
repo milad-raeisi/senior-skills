@@ -4,7 +4,7 @@ description: Software design for codebases that stay easy to change, for humans 
 license: MIT
 metadata:
   category: craft
-  version: "1.3.0"
+  version: "1.3.1"
 ---
 
 # Deep Modules

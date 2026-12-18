@@ -21,6 +21,8 @@ SET lock_timeout = '5s';
 
 Retry the migration if it times out, and look for the long transaction that was in the way.
 
+**Locks last until the transaction ends.** Most migration tools wrap each migration file in one transaction, so a quick statement followed by a slow one in the same file holds the quick statement's lock for the whole of the slow one. Every multi-step recipe below depends on its steps being committed separately: put them in separate migration files, or turn off the tool's transaction wrapper and commit between them.
+
 | Change | Behavior | Safe form |
 |---|---|---|
 | Add a nullable column, no default | Metadata only | As is |
@@ -43,19 +45,27 @@ CREATE INDEX CONCURRENTLY idx_orders_customer ON orders (customer_id);
 DROP INDEX CONCURRENTLY IF EXISTS idx_orders_customer;
 ```
 
-**Constraint in two phases.** The first statement only checks new writes and takes a short lock; the second scans existing rows while reads and writes continue.
+**Constraint in two phases, in two transactions.** The first statement only checks new writes and needs its lock briefly; the second scans existing rows under a lock that lets reads and writes continue. That only holds if the first is committed before the second starts. Run in one transaction, the lock taken to add the constraint (it blocks writes on both tables for a foreign key, and reads as well for a check constraint) is held through the entire validation scan, which is the outage the two phases exist to avoid.
 
 ```sql
+-- Migration 1 (commits on its own)
 ALTER TABLE orders ADD CONSTRAINT orders_customer_fk
   FOREIGN KEY (customer_id) REFERENCES customers (id) NOT VALID;
+
+-- Migration 2 (a separate transaction)
 ALTER TABLE orders VALIDATE CONSTRAINT orders_customer_fk;
 ```
 
-**`NOT NULL` without a long lock** (12 and later use the validated check to skip the scan):
+**`NOT NULL` without a long lock** (12 and later use the validated check to skip the scan). Three transactions: the slow validation must not share one with the statements before or after it.
 
 ```sql
+-- Migration 1
 ALTER TABLE users ADD CONSTRAINT users_email_present CHECK (email IS NOT NULL) NOT VALID;
+
+-- Migration 2: the only slow step; reads and writes continue
 ALTER TABLE users VALIDATE CONSTRAINT users_email_present;
+
+-- Migration 3: both statements are quick, so they can share a transaction
 ALTER TABLE users ALTER COLUMN email SET NOT NULL;
 ALTER TABLE users DROP CONSTRAINT users_email_present;
 ```
@@ -63,7 +73,10 @@ ALTER TABLE users DROP CONSTRAINT users_email_present;
 **Unique constraint from a concurrent index:**
 
 ```sql
+-- Outside any transaction
 CREATE UNIQUE INDEX CONCURRENTLY users_email_key ON users (email);
+
+-- Separate migration; quick
 ALTER TABLE users ADD CONSTRAINT users_email_key UNIQUE USING INDEX users_email_key;
 ```
 

@@ -4,7 +4,7 @@ description: Measure-first performance work. Use when the user says something is
 license: MIT
 metadata:
   category: craft
-  version: "1.3.0"
+  version: "1.3.1"
 ---
 
 # Performance Profiling

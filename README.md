@@ -99,7 +99,7 @@ npx senior-skills
 The first time, npm may ask `Ok to proceed? (y)`. Press <kbd>Enter</kbd>. You'll see one line for each agent it found:
 
 ```text
-senior-skills 1.3.0: installing 20 skill(s)
+senior-skills 1.3.1: installing 20 skill(s)
 
   ✓ Claude Code     ~/.claude/skills  (20 added)
   ✓ Cursor          ~/.cursor/skills  (20 added)
