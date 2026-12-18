@@ -1,10 +1,15 @@
 #!/usr/bin/env python3
 """Validate every skill and manifest in this repository.
 
-Checks that each skills/<name>/SKILL.md has valid frontmatter (name matches the folder,
-description within limits and safe for strict YAML parsers), that relative links resolve,
-that every skill is routed from senior-engineer and listed in the README, and that all
-plugin manifests are valid JSON with the same version. Exits 1 if anything is wrong.
+Checks each skills/<name>/SKILL.md against the Agent Skills specification
+(https://agentskills.io/specification): only the fields the spec defines, name matches the
+folder, description and compatibility within limits and safe for strict YAML parsers, body
+within the recommended size. Also checks that relative links resolve (in SKILL.md and in
+references/), that bundled files are mentioned by the skill that ships them, that
+"see `other-skill`" cross-references point at real skills, that every skill is routed from
+senior-engineer and listed in the README, that "N skills" counts in the docs match the
+number of skills, and that all plugin manifests are valid JSON with the same version.
+Exits 1 if anything is wrong.
 """
 
 from __future__ import annotations
@@ -19,8 +24,24 @@ SKILLS = ROOT / "skills"
 NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 LINK_RE = re.compile(r"\]\(([^)\s]+)\)")
 USE_WHEN_RE = re.compile(r"\buse (when|whenever|for|at|right|before|after)\b", re.IGNORECASE)
+SEE_RE = re.compile(r"\bsee `([a-z0-9]+(?:-[a-z0-9]+)+)`", re.IGNORECASE)
+COUNT_RE = re.compile(r"\b(\d+) (?:\[?Agent Skills|skills\b|skill\(s\))")
 CATEGORIES = {"flagship", "senior-five", "craft"}
-MAX_NAME, MAX_DESCRIPTION, MAX_BODY_LINES = 64, 1024, 500
+# The fields the specification defines. Other agents' extensions (for example Claude Code's
+# `context` or `model`) make claude.ai uploads and the Skills API reject the skill outright.
+SPEC_FIELDS = {"name", "description", "license", "compatibility", "metadata", "allowed-tools"}
+MAX_NAME, MAX_DESCRIPTION, MAX_COMPATIBILITY, MAX_BODY_LINES = 64, 1024, 500, 500
+MAX_BODY_TOKENS = 5000  # the spec's recommendation; estimated at four characters per token
+COUNTED_FILES = [
+    "README.md",
+    "package.json",
+    ".claude-plugin/plugin.json",
+    ".claude-plugin/marketplace.json",
+    ".codex-plugin/plugin.json",
+    "assets/banner.svg",
+    "assets/social-preview.svg",
+    "assets/quickstart.svg",
+]
 MANIFESTS = [
     ".claude-plugin/plugin.json",
     ".claude-plugin/marketplace.json",
@@ -107,7 +128,20 @@ def check_manifests() -> str | None:
     return distinct.pop() if len(distinct) == 1 else None
 
 
-def check_skill(folder: Path, version: str | None) -> None:
+def check_links(folder: Path, source: Path, text: str) -> None:
+    """Relative links must resolve from the file that contains them and stay inside the skill."""
+    where = source.relative_to(ROOT).as_posix()
+    for target in LINK_RE.findall(text):
+        if target.startswith(("http://", "https://", "mailto:", "#")):
+            continue
+        resolved = (source.parent / target.split("#")[0]).resolve()
+        if not resolved.exists():
+            error(where, f"broken relative link: {target}")
+        elif folder.resolve() not in resolved.parents and resolved != folder.resolve():
+            error(where, f"link leaves the skill folder, so it breaks once installed: {target}")
+
+
+def check_skill(folder: Path, version: str | None, names: set[str]) -> None:
     where = f"skills/{folder.name}/SKILL.md"
     path = folder / "SKILL.md"
     if not path.exists():
@@ -119,6 +153,9 @@ def check_skill(folder: Path, version: str | None) -> None:
     except ValueError as exc:
         error(where, str(exc))
         return
+
+    for key in sorted(set(meta) - SPEC_FIELDS):
+        error(where, f"frontmatter field {key!r} is not in the Agent Skills specification")
 
     name = meta.get("name", "")
     if name != folder.name:
@@ -136,6 +173,9 @@ def check_skill(folder: Path, version: str | None) -> None:
     if description and not USE_WHEN_RE.search(description):
         warn(where, "description should say when to use the skill ('Use when ...')")
 
+    if "compatibility" in meta and not 1 <= len(meta["compatibility"]) <= MAX_COMPATIBILITY:
+        error(where, f"compatibility must be 1 to {MAX_COMPATIBILITY} characters")
+
     if meta.get("license") != "MIT":
         warn(where, "license should be MIT")
     metadata = meta.get("metadata") if isinstance(meta.get("metadata"), dict) else {}
@@ -148,11 +188,35 @@ def check_skill(folder: Path, version: str | None) -> None:
     if lines > MAX_BODY_LINES:
         warn(where, f"body is {lines} lines; move detail into references/ (aim for under {MAX_BODY_LINES})")
 
-    for target in LINK_RE.findall(body):
-        if target.startswith(("http://", "https://", "mailto:", "#")):
+    tokens = len(body) // 4
+    if tokens > MAX_BODY_TOKENS:
+        warn(where, f"body is about {tokens} tokens; the spec recommends under {MAX_BODY_TOKENS}")
+
+    check_links(folder, path, body)
+    for target in sorted(set(SEE_RE.findall(body))):
+        if target not in names:
+            error(where, f"refers to `{target}`, which is not a skill in this repository")
+
+    for sub in ("references", "scripts", "assets"):
+        for extra in sorted((folder / sub).rglob("*")) if (folder / sub).is_dir() else []:
+            if not extra.is_file() or "__pycache__" in extra.parts or extra.name.startswith("."):
+                continue
+            rel = extra.relative_to(folder).as_posix()
+            if rel not in body:
+                error(where, f"bundled file {rel} is never mentioned, so no agent will find it")
+            if sub == "references" and extra.suffix == ".md":
+                check_links(folder, extra, extra.read_text(encoding="utf-8"))
+
+
+def check_counts(total: int) -> None:
+    """Docs and artwork that say "N skills" must agree with the number of skill folders."""
+    for rel in COUNTED_FILES:
+        path = ROOT / rel
+        if not path.exists():
             continue
-        if not (folder / target.split("#")[0]).exists():
-            error(where, f"broken relative link: {target}")
+        for found in sorted(set(COUNT_RE.findall(path.read_text(encoding="utf-8")))):
+            if int(found) != total:
+                error(rel, f"says {found} skills, but there are {total}")
 
 
 def main() -> int:
@@ -160,8 +224,10 @@ def main() -> int:
     folders = sorted(p for p in SKILLS.iterdir() if p.is_dir()) if SKILLS.is_dir() else []
     if not folders:
         error("skills", "no skills found")
+    names = {folder.name for folder in folders}
     for folder in folders:
-        check_skill(folder, version)
+        check_skill(folder, version, names)
+    check_counts(len(folders))
 
     router = (SKILLS / "senior-engineer" / "SKILL.md").read_text(encoding="utf-8") if folders else ""
     readme = (ROOT / "README.md").read_text(encoding="utf-8") if (ROOT / "README.md").exists() else ""
