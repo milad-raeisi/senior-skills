@@ -4,7 +4,7 @@ description: Verification gate before any claim of success. Use right before say
 license: MIT
 metadata:
   category: craft
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # Evidence Before Claims
@@ -28,7 +28,10 @@ Before stating any status:
 | Build works | Build command exits 0 | Lint passing; the editor showing no errors |
 | Types are correct | Type-checker output clean | Tests passing (they may not cover it) |
 | Bug fixed | The original reproduction no longer fails, plus a regression test that failed before the fix | The code "looks right" |
-| Faster | Before and after measurements, same conditions, several runs | Reasoning about complexity |
+| Faster | Before and after measurements, same conditions, several runs (see `performance-profiling`) | Reasoning about complexity |
+| UI change works | You opened the page or screen and exercised the flow (browser tool, simulator, screenshot) | Tests and type-check passing; the component compiling |
+| Error path works | You triggered the failure and saw the intended behavior | The happy path working |
+| Migration is safe | It ran up, and down if reversible, against a copy with realistic data (see `safe-migrations`) | It ran on an empty local database |
 | Feature complete | Each requirement checked off against the original request | The happy path working |
 | Subagent's work is done | You inspected the diff and re-ran the checks | The subagent said so |
 | Safe to deploy | The project's release checklist passed | Nothing obviously broke |
@@ -39,7 +42,7 @@ Before stating any status:
 
 ## Reporting partial verification
 
-Sometimes you can't verify everything: no access to staging, no Windows machine, the suite takes hours, a test needs credentials. Then say precisely what was and wasn't checked:
+Sometimes you can't verify everything: no access to staging, no Windows machine, no way to open the UI, the suite takes hours, a test needs credentials. Then say precisely what was and wasn't checked:
 
 ```
 Verified: unit tests (182 passed), type-check clean, build OK.

@@ -1,10 +1,10 @@
 ---
 name: agent-ready-repo
-description: Make a codebase easy and safe for AI coding agents (agent experience, AX) as well as for humans. Use when creating or improving AGENTS.md or CLAUDE.md, onboarding a repository to Claude Code, Codex, Cursor, Gemini CLI, or Copilot, when agents keep making the same mistakes in a repo, when the feedback loop (build, test, lint) is slow or unclear, or when the user asks to improve developer or agent experience. Produces one-command feedback loops, a concise agent guide, explicit conventions, and guardrails against destructive actions.
+description: Make a codebase easy and safe for AI coding agents (agent experience, AX) as well as for humans. Use when creating or improving AGENTS.md or CLAUDE.md, onboarding a repository to Claude Code, Codex, Cursor, Gemini CLI, or Copilot, when agents keep making the same mistakes in a repo, when deciding what belongs in an instruction file versus a rule, hook, or project skill, when the feedback loop (build, test, lint) is slow or unclear, or when the user asks to improve developer or agent experience. Produces one-command feedback loops, a concise agent guide, explicit conventions, and guardrails against destructive actions.
 license: MIT
 metadata:
   category: craft
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # Agent-Ready Repo
@@ -34,9 +34,9 @@ The biggest single AX win is that `test`, `lint`, `typecheck`, `build`, and `for
 
 ## Step 3: Write a short AGENTS.md
 
-`AGENTS.md` is the cross-tool convention for agent instructions (Codex, Cursor, Copilot, and others read it). Claude Code reads `CLAUDE.md`, and Gemini CLI reads `GEMINI.md` by default (its `context.fileName` setting can point it at `AGENTS.md`). Keep one source of truth and point the others at it, for example a `CLAUDE.md` that contains `@AGENTS.md`.
+`AGENTS.md` is the cross-tool convention for agent instructions: Codex, Cursor, Copilot, and others read it, and Claude Code reads it when the project has no `CLAUDE.md`. Once a `CLAUDE.md` exists, Claude Code reads that instead, so keep it to one import line, `@AGENTS.md`, followed by anything that applies to Claude only. Gemini CLI reads `GEMINI.md` by default (its `context.fileName` setting can point it at `AGENTS.md`). Keep one source of truth and point the others at it. Agents change which files they read from release to release, so check the docs of the ones your team uses instead of trusting this paragraph forever.
 
-Keep it **short and specific**, under about 150 lines. Agents load it on every session, so every line costs attention. Include only what an agent can't infer quickly from the code:
+Keep it **short and specific**, under about 150 lines. Agents load it on every session, so every line costs attention, and long guides are followed less reliably than short ones. Include only what an agent can't infer quickly from the code:
 
 - What the project is, in two sentences.
 - Exact commands for setup, test (including a single test), lint, typecheck, build, and run.
@@ -45,7 +45,17 @@ Keep it **short and specific**, under about 150 lines. Agents load it on every s
 - Gotchas: the traps that have actually bitten people.
 - Hard rules: what never to do (edit migrations after release, commit secrets, touch `vendor/`).
 
-A template is in [references/agents-md-template.md](references/agents-md-template.md). Nested `AGENTS.md` files in subdirectories can hold area-specific rules for large monorepos.
+A template is in [references/agents-md-template.md](references/agents-md-template.md).
+
+**Put each instruction where it costs least.** The root guide is loaded into every session, so it is the most expensive place to write anything.
+
+| The instruction is | Put it in | Why |
+|---|---|---|
+| True for the whole repo and needed in most sessions | Root `AGENTS.md` | Always loaded |
+| True for one area only (the API layer, the mobile app) | A nested `AGENTS.md` in that directory, or a path-scoped rule where the agent has them (Claude Code: `.claude/rules/*.md` with a `paths:` list) | Loads only when the agent works there |
+| A multi-step procedure used now and then (cut a release, add a migration, onboard a tenant) | A project skill (`.claude/skills/`, `.agents/skills/`) | Only its one-line description is always loaded |
+| Something that must hold every single time | A hook, pre-commit check, or CI job (Step 5) | Instructions are advice; checks are enforcement |
+| Personal preference | Your user-level file, not the repo | Teammates shouldn't inherit it |
 
 ## Step 4: Make the code self-explaining
 
@@ -57,7 +67,10 @@ A template is in [references/agents-md-template.md](references/agents-md-templat
 
 ## Step 5: Guardrails
 
+An instruction file asks; a check enforces. When an agent keeps breaking a rule that is already written down, repeating the rule in capital letters rarely helps. Move it into something mechanical.
+
 - Pre-commit hooks or CI checks for formatting, lint, types, and tests, so mistakes are caught mechanically rather than in review.
+- Agent hooks where the harness supports them (format after every edit, block writes to generated or vendored paths, run the focused tests before the agent stops).
 - Protected branches and required checks.
 - Agent harness settings: allow safe read-only and test commands, require confirmation for destructive ones (`rm -rf`, `git push --force`, database drops, deploys).
 - Secrets out of the repo and out of agent-readable logs.

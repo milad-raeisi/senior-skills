@@ -4,7 +4,7 @@ description: Test-first development that produces tests worth keeping. Use when 
 license: MIT
 metadata:
   category: craft
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # Test-Driven Development
@@ -21,6 +21,16 @@ A test written first proves two things a test written later can't: that the test
 Work in **vertical slices**: one test, one implementation, repeat. Writing all the tests first commits you to a design before you've learned anything from implementing it, and produces tests of imagined behavior.
 
 For a bug fix, the first test reproduces the bug. It must fail before the fix and pass after. If you can't make it fail, you haven't reproduced the bug yet (see `systematic-debugging`).
+
+## When an existing test goes red
+
+A test that fails after your change is information, and the cheapest way to make it green is usually the wrong one. Work out which of three things happened:
+
+- **Your change broke behavior that should still hold.** Fix the code.
+- **The behavior changed on purpose.** Update the expectation, and name the change in your recap, because someone asked for the old behavior once and should see that it's gone.
+- **The test was pinned to implementation detail.** Rewrite it to assert the behavior, and check that the rewritten test still fails when the behavior is broken.
+
+Deleting the test, skipping it (`.skip`, `xfail`, `@Ignore`), loosening the assertion until it passes, or adding a branch in the code that only test inputs reach is none of these. Each one turns a working alarm off and leaves the fire. If a test truly has to go, say which one and why, and let the user decide.
 
 ## What makes a test worth keeping
 

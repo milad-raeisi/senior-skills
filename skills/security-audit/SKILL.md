@@ -1,10 +1,10 @@
 ---
 name: security-audit
-description: Focused security pass for code changes and codebases. Use when code handles user input, authentication, sessions, permissions, secrets, file uploads or paths, payments, SQL, shell commands, templates, deserialization, redirects, outbound requests (SSRF), webhooks, or LLM and agent tool calls (prompt injection), before shipping anything exposed to the internet, and when the user asks for a security review or audit. Traces untrusted input to dangerous sinks, checks authorization on every path, and reports only verified, exploitable findings with severity and a fix.
+description: Focused security pass for code changes and codebases. Use when code handles user input, authentication, sessions, permissions, secrets, file uploads or paths, payments, SQL, shell commands, templates, deserialization, redirects, outbound requests (SSRF), webhooks, CI workflows, or LLM and agent tool calls (prompt injection), before shipping anything exposed to the internet, and when the user asks for a security review or audit. Traces untrusted input to dangerous sinks, checks authorization on every path, and reports only verified, exploitable findings with severity and a fix.
 license: MIT
 metadata:
   category: craft
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # Security Audit
@@ -35,7 +35,8 @@ Security review is not a checklist recital; it's tracing how an attacker's input
 | Deserialization | `pickle`, Java native serialization, YAML `load`, or `eval` on untrusted data |
 | Crypto | Home-made crypto, ECB mode, static IVs, `Math.random` for tokens, non-constant-time secret comparison |
 | Money and limits | Race conditions in balance updates, negative quantities, client-trusted prices, missing idempotency keys |
-| LLM and agents | Prompt injection from retrieved content steering tool calls; tools that act (send, delete, pay) without confirmation; data exfiltration via rendered links or images; model output passed to shells, SQL, or HTML unescaped |
+| LLM and agents | Prompt injection from retrieved content steering tool calls (web pages, issues, emails, documents, tool results, and MCP server output are all attacker-writable); tools that act (send, delete, pay) without confirmation; an agent holding credentials broader than its task; data exfiltration via rendered links or images; model output passed to shells, SQL, or HTML unescaped |
+| CI and supply chain | Workflows that run untrusted pull-request code with secrets in reach (`pull_request_target` plus a checkout of the PR head); `${{ github.event.* }}` values interpolated into `run:` scripts; third-party actions pinned to a movable tag instead of a commit SHA; a `GITHUB_TOKEN` with more permissions than the job needs; install scripts piped from unpinned URLs |
 | Dependencies | Known-vulnerable versions (`npm audit`, `pip-audit`, `cargo audit`, `govulncheck`, `osv-scanner`) that are actually reachable |
 | Logging | Passwords, tokens, or personal data in logs; missing audit trail for sensitive actions |
 

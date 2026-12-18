@@ -1,10 +1,10 @@
 ---
 name: systematic-debugging
-description: Root-cause-first debugging. Use for any bug, failing or flaky test, crash, exception, wrong output, hang, memory leak, performance regression, or "works on my machine" problem, before proposing any fix, and especially after a first fix attempt didn't work. Replaces guess-and-patch with reproduce, isolate, hypothesize, test, fix at the root, and lock it in with a regression test.
+description: Root-cause-first debugging. Use for any bug, failing or flaky test, crash, exception, wrong output, hang, memory leak, or "works on my machine" problem, before proposing any fix, and especially after a first fix attempt didn't work. Replaces guess-and-patch with reproduce, isolate, hypothesize, test, fix at the root, and lock it in with a regression test.
 license: MIT
 metadata:
   category: craft
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # Systematic Debugging
@@ -12,6 +12,8 @@ metadata:
 The fastest way to fix a bug is to stop guessing. Each guess-and-patch cycle feels quick but leaves the real cause in place, adds code that hides symptoms, and teaches you nothing. A root cause you can state in one sentence, backed by a reproduction, is the only finish line.
 
 **Rule:** no fix without (1) a reproduction and (2) a root cause you can explain, including why the code behaves this way and not just where it breaks.
+
+When the complaint is "it's slow" and not "it's wrong", the same discipline applies with a profiler in place of a stack trace: use `performance-profiling`.
 
 ## Phase 1: Reproduce
 
@@ -44,7 +46,7 @@ Change **one variable at a time**. Prefer experiments that can falsify the hypot
 ## Phase 4: Fix at the root
 
 - Write a failing test that reproduces the bug first (see `test-driven-development`). It must fail for the *right reason*.
-- Fix the cause, not the symptom. A `try/catch`, null check, retry, or `sleep` that makes the symptom disappear is a patch over a cause you haven't found; use one only if you can explain why it's the correct behavior.
+- Fix the cause, not the symptom. A `try/catch`, null check, retry, or `sleep` that makes the symptom disappear is a patch over a cause you haven't found; use one only if you can explain why it's the correct behavior (see `fail-loudly`).
 - Search for siblings: the same mistake often exists in other places (`rg` for the pattern).
 - Run the new test (it passes), then the full relevant suite (nothing else broke).
 

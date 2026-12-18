@@ -4,7 +4,7 @@ description: Delegate work to subagents effectively and safely. Use when a task 
 license: MIT
 metadata:
   category: craft
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # Parallel Agents
@@ -41,12 +41,14 @@ The brief is the agent's entire world. Include:
 **Verification:** the command that proves the work is done.
 ```
 
+A subagent usually can't ask you a question halfway through, so the brief has to answer the ones it would ask. If you can't write a clear brief, you don't understand the task well enough to hand it off yet.
+
 Hand over the problem, not your hypothesis. An agent told "the bug is probably in the cache" will usually come back confirming it.
 
 ## Avoid collisions
 
 - Give parallel agents **disjoint files or directories**. Two agents editing the same file produce conflicts or silent overwrites.
-- When each needs to edit freely, use separate git worktrees or branches and integrate afterwards.
+- When each needs to edit freely, use separate git worktrees or branches (some harnesses can create an isolated worktree per agent for you) and integrate afterwards.
 - Keep shared resources (databases, ports, caches) isolated per agent or run those steps sequentially.
 
 ## Verify, don't trust
@@ -62,4 +64,8 @@ Then integrate the pieces and run the full suite once more, because changes that
 
 ## Sizing the fan-out
 
-Start with the smallest number of agents that covers the independent parts, typically 2 to 5. More agents mean more integration work and more tokens; parallelism only helps while the parts are truly independent.
+Start with the smallest number of agents that covers the independent parts, typically 2 to 5. More agents mean more integration work and more tokens, spent in a burst the user may not have expected; parallelism only helps while the parts are truly independent.
+
+- **Match the model to the work** when the harness lets you choose: a small, fast model for mechanical sweeps and searches, the strongest one where judgment is needed.
+- **Don't do the delegated work yourself as well.** Once a part is handed off, work on something else or wait; doing it twice wastes the tokens and leaves two versions to reconcile.
+- **Don't invent a result for an agent that hasn't reported.** If the user asks before it's back, say it's still running.

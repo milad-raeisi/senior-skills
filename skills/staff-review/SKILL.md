@@ -4,7 +4,7 @@ description: Review code like a staff engineer. Use when asked to review, check,
 license: MIT
 metadata:
   category: craft
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # Staff Review
@@ -19,10 +19,10 @@ A review's value is the bugs it prevents and the understanding it spreads, not t
 ## Review in priority order
 
 1. **Does it do what it set out to do?** Check each requirement against the change. Look for missing pieces: an updated API without updated callers, a new field never written.
-2. **Correctness.** Edge cases (empty, null, zero, max, Unicode, time zones), error paths, off-by-one, concurrency and ordering, state transitions (see `state-machine-hunter`), resource cleanup, idempotency of retried operations.
-3. **Security and data integrity.** Untrusted input reaching queries, shells, templates, or file paths; missing authorization checks; secrets in code or logs; migrations that can lose data or lock tables (see `security-audit`).
+2. **Correctness.** Edge cases (empty, null, zero, max, Unicode, time zones), error paths, off-by-one, concurrency and ordering, state transitions (see `state-machine-hunter`), resource cleanup, idempotency of retried operations, and errors that are swallowed or replaced by a default (see `fail-loudly`).
+3. **Security and data integrity.** Untrusted input reaching queries, shells, templates, or file paths; missing authorization checks; secrets in code or logs; migrations that can lose data, lock tables, or break the version of the code that is still running during the deploy (see `security-audit` and `safe-migrations`).
 4. **Design.** Does the change fit the codebase's structure? Shallow wrappers, leaky abstractions, duplicated logic, and coupling across modules (see `deep-modules`).
-5. **Tests.** Do they test behavior, and would they fail if the change were broken? Are the risky paths covered?
+5. **Tests.** Do they test behavior, and would they fail if the change were broken? Are the risky paths covered? Was an existing test deleted, skipped, or loosened to get to green?
 6. **Readability.** Names, comments explaining *why*, unnecessary complexity.
 7. **Style.** Only what the linter or formatter doesn't already enforce, and only if it matters.
 

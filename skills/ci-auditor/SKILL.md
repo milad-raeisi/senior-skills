@@ -2,9 +2,10 @@
 name: ci-auditor
 description: Audit GitHub Actions CI speed with data instead of guesses. Use when the user says CI is slow, asks why builds or checks take so long, wants to cut CI minutes or cost, asks for a pipeline or workflow performance report, or before anyone edits workflows to "speed things up". Pulls the last 150 runs with gh, splits every job's time into queue wait for a runner, setup (checkout, toolchains, dependency install, cache restore), and the actual task, then reports the 5 slowest jobs with seconds for each part. Report first; changes nothing until the user approves specific changes.
 license: MIT
+compatibility: Requires the gh CLI authenticated against GitHub, Python 3.9 or newer, and network access to the GitHub API. The bundled script covers GitHub Actions only.
 metadata:
   category: senior-five
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # CI Auditor
@@ -26,7 +27,7 @@ If the repo uses a different CI system (GitLab CI, CircleCI, Buildkite, Jenkins)
 
 ## Step 2: Collect and split the data
 
-Run the bundled script from this skill's directory. It needs Python 3.9+ (standard library only) and `gh`, and sends GET requests only.
+Run the bundled script, `scripts/ci_audit.py`, which sits next to this file (`<this-skill-dir>` below is the folder containing this `SKILL.md`). It needs Python 3.9+ (standard library only) and `gh`, sends GET requests only, and prints every option with `--help`.
 
 ```bash
 python3 <this-skill-dir>/scripts/ci_audit.py --runs 150 --top 5 \

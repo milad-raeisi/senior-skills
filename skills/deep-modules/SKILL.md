@@ -4,7 +4,7 @@ description: Software design for codebases that stay easy to change, for humans 
 license: MIT
 metadata:
   category: craft
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # Deep Modules
@@ -56,4 +56,4 @@ Imagine deleting a module and inlining it into its callers. If complexity vanish
 
 ## Designing for agents (AX)
 
-Code that's easy for agents to change is code that's easy for anyone to change: one obvious place for each concept, greppable names that match the domain, explicit types and states, small modules with clear entry points, and fast tests at stable interfaces. When a design decision isn't obvious from the code, write it down next to the code (a short README in the module, or an ADR).
+An agent reads a module the way a new hire does, with no memory of why it is shaped that way, so everything above pays off twice. Two things matter more for agents than for people: names must be greppable (an agent finds code by searching, so one concept needs one name everywhere), and a design decision that isn't visible in the code needs to be written next to it (a short README in the module, or an ADR), or the next session will "simplify" it away. The repo-level side (commands, guides, guardrails) is in `agent-ready-repo`.
